@@ -34,7 +34,7 @@ export const PrivacyPolicyPage = () => {
           </p>
         </div>
 
-        {/* Placeholder Content */}
+        {/* Content */}
         <div className="bg-white rounded-xl border border-gray-200 p-8 md:p-12 space-y-8">
           
           {/* Section: Overview */}
@@ -42,9 +42,8 @@ export const PrivacyPolicyPage = () => {
             <h2 className="font-manrope text-xl font-semibold text-gray-900 mb-4">
               1. Overview of Data Protection
             </h2>
-            <div className="bg-amber-50 border border-amber-200 rounded-lg p-4 text-amber-800 text-sm">
-              <p className="font-medium mb-2">⚠️ PLACEHOLDER - Replace with your privacy policy</p>
-              <p>Add a general overview of how you handle visitor data on this website.</p>
+            <div className="text-gray-600 space-y-2">
+              <p>This site has no advertising, no visitor statistics and no user accounts. When you open it, technical data such as your IP address goes to the companies that deliver the page, the fonts and one picture. They are listed below.</p>
             </div>
           </section>
 
@@ -53,14 +52,8 @@ export const PrivacyPolicyPage = () => {
             <h2 className="font-manrope text-xl font-semibold text-gray-900 mb-4">
               2. Data Controller
             </h2>
-            <div className="bg-amber-50 border border-amber-200 rounded-lg p-4 text-amber-800 text-sm">
-              <p className="font-medium mb-2">⚠️ PLACEHOLDER - Add data controller information</p>
-              <p>Include the name and contact details of the person responsible for data processing.</p>
-            </div>
-            <div className="mt-4 text-gray-600 space-y-2">
-              <p><strong>Name:</strong> [Your Full Legal Name]</p>
-              <p><strong>Address:</strong> [Your Address]</p>
-              <p><strong>Email:</strong> [Your Contact Email]</p>
+            <div className="text-gray-600 space-y-2">
+              <p>Anurag Tewari is responsible for this site. My address is in the <Link to="/impressum" className="text-brand-primary hover:text-brand-primary-hover transition-colors">Impressum</Link>, and you can reach me at <a href="mailto:tewariventures@outlook.com" className="text-brand-primary hover:text-brand-primary-hover transition-colors">tewariventures@outlook.com</a>.</p>
             </div>
           </section>
 
@@ -69,22 +62,11 @@ export const PrivacyPolicyPage = () => {
             <h2 className="font-manrope text-xl font-semibold text-gray-900 mb-4">
               3. Data Collection on This Website
             </h2>
-            <div className="bg-amber-50 border border-amber-200 rounded-lg p-4 text-amber-800 text-sm">
-              <p className="font-medium mb-2">⚠️ PLACEHOLDER - Describe data collection practices</p>
-              <p>Explain what data is collected (e.g., newsletter signups, contact forms) and how it's used.</p>
-            </div>
-            
-            <div className="mt-6 space-y-4">
-              <h3 className="font-semibold text-gray-900">Newsletter Subscription</h3>
-              <p className="text-gray-600 text-sm">
-                [Describe how newsletter data (name, email) is collected, stored, and used. 
-                Include information about consent and how users can unsubscribe.]
-              </p>
-              
-              <h3 className="font-semibold text-gray-900 mt-4">Contact Form</h3>
-              <p className="text-gray-600 text-sm">
-                [Describe how contact form submissions (name, email, message) are handled and stored.]
-              </p>
+            <div className="text-gray-600 space-y-2">
+              <h3 className="font-semibold text-gray-900 pt-2">Newsletter and contact forms</h3>
+              <p>The two forms on the homepage are not connected to any service yet. What you type into them stays in your browser. It is not sent to me and not saved, so please write me an email instead.</p>
+              <h3 className="font-semibold text-gray-900 pt-2">When you email me</h3>
+              <p>I use your email address and message to answer you. The legal basis is my legitimate interest in replying to you (Art. 6(1)(f) GDPR). My mailbox is run by Microsoft (Outlook), which may also process this data in the USA.</p>
             </div>
           </section>
 
@@ -93,9 +75,8 @@ export const PrivacyPolicyPage = () => {
             <h2 className="font-manrope text-xl font-semibold text-gray-900 mb-4">
               4. Cookies
             </h2>
-            <div className="bg-amber-50 border border-amber-200 rounded-lg p-4 text-amber-800 text-sm">
-              <p className="font-medium mb-2">⚠️ PLACEHOLDER - Add cookie policy</p>
-              <p>Describe what cookies (if any) are used on this website and their purpose.</p>
+            <div className="text-gray-600 space-y-2">
+              <p>This site itself sets no cookies and stores nothing else on your device for tracking.</p>
             </div>
           </section>
 
@@ -104,10 +85,15 @@ export const PrivacyPolicyPage = () => {
             <h2 className="font-manrope text-xl font-semibold text-gray-900 mb-4">
               5. Third-Party Services
             </h2>
-            <div className="bg-amber-50 border border-amber-200 rounded-lg p-4 text-amber-800 text-sm">
-              <p className="font-medium mb-2">⚠️ PLACEHOLDER - List third-party services</p>
-              <p>Include information about any third-party services used (hosting, analytics, etc.) 
-              and how they handle data.</p>
+            <div className="text-gray-600 space-y-2">
+              <h3 className="font-semibold text-gray-900 pt-2">Hosting: Vercel</h3>
+              <p>This site is hosted by Vercel Inc. in the USA. Vercel receives your IP address, the time, the page you asked for and basic details about your browser and device. This is needed to send you the page and keep the site secure (Art. 6(1)(f) GDPR). Vercel is certified under the EU-U.S. Data Privacy Framework. You can find general information in its <a href="https://vercel.com/legal/privacy-notice" target="_blank" rel="noopener noreferrer" className="text-brand-primary hover:text-brand-primary-hover transition-colors">privacy notice</a>.</p>
+              <h3 className="font-semibold text-gray-900 pt-2">Fonts: Google Fonts</h3>
+              <p>The fonts are loaded from Google servers. Your browser sends Google your IP address and basic details about your browser when you open a page. The purpose is to show the text in the same way everywhere (Art. 6(1)(f) GDPR). Data can be processed in the USA. Google describes how it handles data in its <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" className="text-brand-primary hover:text-brand-primary-hover transition-colors">privacy policy</a>.</p>
+              <h3 className="font-semibold text-gray-900 pt-2">Homepage picture: Emergent</h3>
+              <p>The picture of me on the homepage is loaded from a server of Emergent (emergentagent.com), the tool this site was built with. That server receives your IP address and basic details about your browser, so that it can send the picture (Art. 6(1)(f) GDPR). Data can be processed outside the EU.</p>
+              <h3 className="font-semibold text-gray-900 pt-2">Links to YouTube, LinkedIn and Instagram</h3>
+              <p>These are plain links. Those companies only receive data from you when you click.</p>
             </div>
           </section>
 
@@ -116,10 +102,9 @@ export const PrivacyPolicyPage = () => {
             <h2 className="font-manrope text-xl font-semibold text-gray-900 mb-4">
               6. Your Rights (GDPR)
             </h2>
-            <div className="bg-amber-50 border border-amber-200 rounded-lg p-4 text-amber-800 text-sm">
-              <p className="font-medium mb-2">⚠️ PLACEHOLDER - Add GDPR rights information</p>
-              <p>Explain users' rights under GDPR: access, rectification, erasure, restriction, 
-              data portability, and right to object.</p>
+            <div className="text-gray-600 space-y-2">
+              <p>You can ask me what data I hold about you, and have it corrected, deleted, restricted or handed over to you. You can object at any time to processing that is based on legitimate interest.</p>
+              <p>You can also complain to a data protection authority, for example the <a href="https://www.datenschutz-berlin.de" target="_blank" rel="noopener noreferrer" className="text-brand-primary hover:text-brand-primary-hover transition-colors">Berlin Commissioner for Data Protection</a>.</p>
             </div>
           </section>
 
@@ -128,9 +113,8 @@ export const PrivacyPolicyPage = () => {
             <h2 className="font-manrope text-xl font-semibold text-gray-900 mb-4">
               7. Data Retention
             </h2>
-            <div className="bg-amber-50 border border-amber-200 rounded-lg p-4 text-amber-800 text-sm">
-              <p className="font-medium mb-2">⚠️ PLACEHOLDER - Specify data retention periods</p>
-              <p>Describe how long different types of data are stored.</p>
+            <div className="text-gray-600 space-y-2">
+              <p>I delete emails once they are no longer needed, unless the law requires me to keep them. The companies in section 5 decide how long they keep the technical data they receive.</p>
             </div>
           </section>
 
@@ -139,9 +123,8 @@ export const PrivacyPolicyPage = () => {
             <h2 className="font-manrope text-xl font-semibold text-gray-900 mb-4">
               8. Changes to This Policy
             </h2>
-            <div className="bg-amber-50 border border-amber-200 rounded-lg p-4 text-amber-800 text-sm">
-              <p className="font-medium mb-2">⚠️ PLACEHOLDER - Add change notification policy</p>
-              <p>Explain how users will be notified of changes to this privacy policy.</p>
+            <div className="text-gray-600 space-y-2">
+              <p>I update this page when the site changes. The date below shows the latest version.</p>
             </div>
           </section>
 
@@ -149,7 +132,7 @@ export const PrivacyPolicyPage = () => {
 
         {/* Last Updated */}
         <p className="text-sm text-gray-400 mt-8 text-center">
-          Last updated: [Add Date]
+          Last updated: 27 December 2026
         </p>
       </div>
     </main>

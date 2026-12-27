@@ -2,6 +2,12 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowLeft, FileText } from 'lucide-react';
 
+// Set IMPRESSUM_ADDRESS in Vercel, with | between the lines. It must not be in this public repository.
+const addressLines = (process.env.REACT_APP_IMPRESSUM_ADDRESS || 'Preview: the address is added before this goes live.')
+  .split('|')
+  .map((line) => line.trim())
+  .filter(Boolean);
+
 export const ImpressumPage = () => {
   return (
     <main className="pt-24 pb-16 md:pt-32 md:pb-24 bg-surface-default min-h-screen" data-testid="impressum-page">
@@ -29,11 +35,11 @@ export const ImpressumPage = () => {
           </h1>
           
           <p className="text-lg text-gray-600">
-            Legal disclosure according to German law (§ 5 TMG)
+            Legal disclosure according to German law (§ 5 DDG)
           </p>
         </div>
 
-        {/* Placeholder Content */}
+        {/* Content */}
         <div className="bg-white rounded-xl border border-gray-200 p-8 md:p-12 space-y-8">
           
           {/* Section: Contact Information */}
@@ -41,31 +47,35 @@ export const ImpressumPage = () => {
             <h2 className="font-manrope text-xl font-semibold text-gray-900 mb-4">
               Contact Information
             </h2>
-            <div className="bg-amber-50 border border-amber-200 rounded-lg p-4 text-amber-800 text-sm">
-              <p className="font-medium mb-2">⚠️ PLACEHOLDER - Replace with your legal information</p>
-              <p>Add your full name, address, and contact details here as required by German law.</p>
-            </div>
-            <div className="mt-4 text-gray-600 space-y-2">
-              <p><strong>Name:</strong> [Your Full Legal Name]</p>
-              <p><strong>Address:</strong> [Your Street Address]</p>
-              <p><strong>City:</strong> [Postal Code, City]</p>
-              <p><strong>Country:</strong> Germany</p>
-              <p><strong>Email:</strong> [Your Contact Email]</p>
+            <div className="text-gray-600 space-y-2">
+              <p><strong>Name:</strong> Anurag Tewari</p>
+              <p>
+                <strong>Address:</strong>
+                {addressLines.map((line) => (
+                  <React.Fragment key={line}><br />{line}</React.Fragment>
+                ))}
+              </p>
+              <p><strong>Email:</strong> <a href="mailto:tewariventures@outlook.com" className="text-brand-primary hover:text-brand-primary-hover transition-colors">tewariventures@outlook.com</a></p>
             </div>
           </section>
 
           {/* Section: Responsible for Content */}
           <section>
             <h2 className="font-manrope text-xl font-semibold text-gray-900 mb-4">
-              Responsible for Content (§ 55 Abs. 2 RStV)
+              Responsible for Content (§ 18 Abs. 2 MStV)
             </h2>
-            <div className="bg-amber-50 border border-amber-200 rounded-lg p-4 text-amber-800 text-sm">
-              <p className="font-medium mb-2">⚠️ PLACEHOLDER - Replace with responsible party details</p>
-              <p>Add the name and address of the person responsible for the content.</p>
+            <div className="text-gray-600 space-y-2">
+              <p>Anurag Tewari, address as above</p>
             </div>
-            <div className="mt-4 text-gray-600 space-y-2">
-              <p><strong>Name:</strong> [Responsible Person's Name]</p>
-              <p><strong>Address:</strong> [Address]</p>
+          </section>
+
+          {/* Section: YouTube */}
+          <section>
+            <h2 className="font-manrope text-xl font-semibold text-gray-900 mb-4">
+              YouTube
+            </h2>
+            <div className="text-gray-600 space-y-2">
+              <p>This Impressum also applies to my YouTube channel, <a href="https://www.youtube.com/@Anurag_Tewari" target="_blank" rel="noopener noreferrer" className="text-brand-primary hover:text-brand-primary-hover transition-colors">@Anurag_Tewari</a>.</p>
             </div>
           </section>
 
@@ -74,9 +84,10 @@ export const ImpressumPage = () => {
             <h2 className="font-manrope text-xl font-semibold text-gray-900 mb-4">
               Disclaimer
             </h2>
-            <div className="bg-amber-50 border border-amber-200 rounded-lg p-4 text-amber-800 text-sm">
-              <p className="font-medium mb-2">⚠️ PLACEHOLDER - Add your disclaimer text</p>
-              <p>Include liability disclaimers for content and external links as required.</p>
+            <div className="text-gray-600 space-y-2">
+              <p>Everything here is for education and shows my personal opinion. I don't know your situation, so nothing on this site is personal investment advice or a request to buy or sell anything. Investing and trading can lose you money.</p>
+              <p>I may own investments I write or talk about.</p>
+              <p>This site links to other websites. I don't control their content, and their operators are responsible for it. If you see a link to something unlawful, please tell me and I will remove it.</p>
             </div>
           </section>
 
@@ -85,9 +96,8 @@ export const ImpressumPage = () => {
             <h2 className="font-manrope text-xl font-semibold text-gray-900 mb-4">
               Copyright
             </h2>
-            <div className="bg-amber-50 border border-amber-200 rounded-lg p-4 text-amber-800 text-sm">
-              <p className="font-medium mb-2">⚠️ PLACEHOLDER - Add your copyright notice</p>
-              <p>Include information about copyright protection of your content.</p>
+            <div className="text-gray-600 space-y-2">
+              <p>The texts and pictures I made for this site are protected by copyright. Please ask me before you reuse them, unless the law allows it.</p>
             </div>
           </section>
 
@@ -95,7 +105,7 @@ export const ImpressumPage = () => {
 
         {/* Last Updated */}
         <p className="text-sm text-gray-400 mt-8 text-center">
-          Last updated: [Add Date]
+          Last updated: 27 December 2026
         </p>
       </div>
     </main>
