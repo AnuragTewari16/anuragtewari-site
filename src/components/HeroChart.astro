@@ -1,0 +1,39 @@
+---
+// A price that keeps falling, and the five steps that buy it on the way down.
+let s = 7;
+const rnd = () => ((s = (s * 16807) % 2147483647) / 2147483647) - 0.5;
+const W = 660, H = 800, N = 46;
+const mid = (t: number) => 100 + 260 * t + 185 * Math.max(0, (t - 0.55) / 0.45) ** 1.3 + 15 * Math.sin(t * 27);
+let prev = 96;
+const bars = Array.from({ length: N }, (_, i) => {
+  const o = prev, c = mid(i / (N - 1)) + rnd() * 26;
+  prev = c;
+  const hi = Math.min(o, c) - (rnd() + 0.5) * 16, lo = Math.max(o, c) + (rnd() + 0.5) * 16;
+  return { x: (i + 0.5) * (W / N), o, c, hi, lo };
+});
+const buys = [140, 190, 245, 345, 450].map((y) => { const b = bars.find((b) => b.lo >= y)!; return [b.x, y]; });
+---
+<svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="xMidYMin slice" aria-hidden="true">
+  {bars.map((b, i) => (
+    <g class={b.c <= b.o ? 'bar up' : 'bar'} style={`--i:${i}`}>
+      <rect x={b.x - 0.8} width="1.6" y={b.hi} height={b.lo - b.hi} />
+      <rect x={b.x - 4.6} width="9.2" y={Math.min(b.o, b.c)} height={Math.max(1.5, Math.abs(b.o - b.c))} />
+    </g>
+  ))}
+  {buys.map(([x, y], i) => (
+    <g class="buy" style={`--i:${i}`}>
+      <line x1={x} x2={W} y1={y} y2={y} />
+      <circle cx={x} cy={y} r="6" />
+    </g>
+  ))}
+</svg>
+<style>
+  svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .bar { fill: #4a5969; animation: on .3s ease-out both; animation-delay: calc(var(--i) * 32ms); }
+  .bar.up { fill: #b9c4cf; }
+  .buy line { stroke: var(--gold); stroke-width: 2; opacity: .55; }
+  .buy circle { fill: var(--gold); }
+  .buy { animation: on .4s ease-out both; animation-delay: calc(.45s + var(--i) * .22s); }
+  @keyframes on { from { opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { .bar, .buy { animation: none; } }
+</style>

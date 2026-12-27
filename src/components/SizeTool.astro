@@ -1,0 +1,52 @@
+<div class="tool" data-size>
+  <form>
+    <label>Size of your account
+      <input name="account" inputmode="decimal" value="10000" />
+    </label>
+    <label>Most you accept to lose on this trade, %
+      <input name="risk" inputmode="decimal" value="1" />
+    </label>
+    <div class="pair">
+      <label>Price you buy at
+        <input name="entry" inputmode="decimal" value="50" />
+      </label>
+      <label>Price where you're wrong
+        <input name="stop" inputmode="decimal" value="45" />
+      </label>
+    </div>
+  </form>
+  <div class="out" aria-live="polite">
+    <p class="soft">Shares to buy</p>
+    <p class="big" data-o="shares">–</p>
+    <p class="msg" data-o="msg"></p>
+    <dl>
+      <div><dt>What the position costs</dt><dd data-o="cost">–</dd></div>
+      <div><dt>Share of your account</dt><dd data-o="share">–</dd></div>
+      <div><dt>What you lose if you're wrong</dt><dd data-o="loss">–</dd></div>
+    </dl>
+  </div>
+</div>
+<script>
+  import { num, fmt } from '../scripts/num';
+  document.querySelectorAll<HTMLElement>('[data-size]').forEach((root) => {
+    const form = root.querySelector('form')!;
+    const set = (k: string, v: string) => { root.querySelector(`[data-o="${k}"]`)!.textContent = v; };
+    const run = () => {
+      const f = new FormData(form);
+      const account = num(f.get('account')), risk = num(f.get('risk')), entry = num(f.get('entry')), stop = num(f.get('stop'));
+      const ok = account > 0 && risk > 0 && risk <= 100 && stop > 0 && entry > stop;
+      if (!ok) {
+        ['shares', 'cost', 'share', 'loss'].forEach((k) => set(k, '–'));
+        set('msg', entry <= stop ? 'The price where you’re wrong has to be below the price you buy at.' : 'Fill in all four numbers.');
+        return;
+      }
+      const shares = Math.floor((account * risk) / 100 / (entry - stop) + 1e-9), cost = shares * entry;
+      set('shares', fmt(shares, 0)); set('cost', fmt(cost)); set('share', `${fmt((cost / account) * 100, 1)}%`);
+      set('loss', fmt(shares * (entry - stop)));
+      set('msg', cost > account ? 'This costs more than your whole account. A stop this close needs a smaller position.' : '');
+    };
+    form.addEventListener('input', run);
+    form.addEventListener('submit', (e) => e.preventDefault());
+    run();
+  });
+</script>

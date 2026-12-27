@@ -1,0 +1,77 @@
+<div class="tool" data-ladder>
+  <form>
+    <label>Total you want to invest
+      <input name="total" inputmode="decimal" value="5000" />
+    </label>
+    <label>Price today
+      <input name="price" inputmode="decimal" value="100" />
+    </label>
+    <div class="pair">
+      <label>Number of steps
+        <select name="steps">{[2,3,4,5,6,7,8].map((n) => <option selected={n === 5}>{n}</option>)}</select>
+      </label>
+      <label>Fall per step, %
+        <input name="gap" inputmode="decimal" value="8" />
+      </label>
+    </div>
+    <label>How to split the money
+      <select name="split">
+        <option value="equal">The same amount at each step</option>
+        <option value="more">More as the price falls</option>
+      </select>
+    </label>
+  </form>
+  <div class="out">
+    <div aria-live="polite">
+      <p class="soft">Your average price if every step fills</p>
+      <p class="big" data-avg>–</p>
+      <p data-note></p>
+      <p class="msg" data-msg></p>
+    </div>
+    <svg viewBox="0 0 560 190" aria-hidden="true"></svg>
+    <p class="soft key">Bars show the price at each step. The line is your average price so far.</p>
+    <table>
+      <thead><tr><th scope="col">Step</th><th scope="col">Buy at</th><th scope="col">Amount</th><th scope="col">Average so far</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+</div>
+<style>
+  svg { display: block; width: 100%; margin-top: 4px; }
+  .key { margin-top: 10px; font-size: .95rem; }
+  .out :global(svg .bar) { fill: #cdd5dd; }
+  .out :global(svg .avg) { stroke: #b98500; stroke-width: 3; }
+</style>
+<script>
+  import { num, fmt } from '../scripts/num';
+  document.querySelectorAll<HTMLElement>('[data-ladder]').forEach((root) => {
+    const form = root.querySelector('form')!;
+    const q = (s: string) => root.querySelector(s)!;
+    const run = () => {
+      const f = new FormData(form);
+      const total = num(f.get('total')), price = num(f.get('price')), gap = num(f.get('gap')) / 100;
+      const n = Number(f.get('steps')), more = f.get('split') === 'more';
+      const ok = total > 0 && price > 0 && gap > 0 && gap < 0.9;
+      q('[data-msg]').textContent = ok ? '' : 'Enter an amount, a price, and a fall between 0 and 90%.';
+      if (!ok) { q('[data-avg]').textContent = '–'; q('[data-note]').textContent = ''; q('tbody').innerHTML = ''; q('svg').innerHTML = ''; return; }
+      const weights = Array.from({ length: n }, (_, i) => (more ? i + 1 : 1));
+      const sum = weights.reduce((a, b) => a + b, 0);
+      let spent = 0, units = 0;
+      const rows = weights.map((w, i) => {
+        const at = price * (1 - gap) ** i, amount = (total * w) / sum;
+        spent += amount; units += amount / at;
+        return { at, amount, avg: spent / units };
+      });
+      const avg = rows[n - 1].avg;
+      q('[data-avg]').textContent = fmt(avg);
+      q('[data-note]').textContent = `That is ${fmt((1 - avg / price) * 100, 1)}% below buying everything today at ${fmt(price)}.`;
+      q('tbody').innerHTML = rows.map((r, i) => `<tr><td>${i + 1}</td><td>${fmt(r.at)}</td><td>${fmt(r.amount, 0)}</td><td>${fmt(r.avg)}</td></tr>`).join('');
+      const W = 560, H = 190, bw = W / n, y = (v: number) => H - (v / price) * (H - 12);
+      q('svg').innerHTML = rows.map((r, i) => `<rect class="bar" x="${i * bw + 3}" width="${bw - 6}" y="${y(r.at)}" height="${H - y(r.at)}"/>`).join('')
+        + rows.map((r, i) => `<line class="avg" x1="${i * bw}" x2="${(i + 1) * bw}" y1="${y(r.avg)}" y2="${y(r.avg)}"/>`).join('');
+    };
+    form.addEventListener('input', run);
+    form.addEventListener('submit', (e) => e.preventDefault());
+    run();
+  });
+</script>

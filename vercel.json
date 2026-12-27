@@ -1,0 +1,15 @@
+{
+  "framework": "astro",
+  "installCommand": "npm ci",
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "cleanUrls": true,
+  "redirects": [
+    { "source": "/insights", "destination": "/writing", "permanent": true },
+    { "source": "/insights/position-sizing", "destination": "/writing/position-sizing", "permanent": true },
+    { "source": "/insights/support-resistance", "destination": "/writing/support-resistance", "permanent": true },
+    { "source": "/insights/passive-income-ideas", "destination": "/writing/passive-income-ideas", "permanent": true },
+    { "source": "/insights/:id", "destination": "/writing", "permanent": false },
+    { "source": "/privacy-policy", "destination": "/privacy", "permanent": true }
+  ]
+}

@@ -1,0 +1,108 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import HeroChart from '../components/HeroChart.astro';
+import Speeds from '../components/Speeds.astro';
+import Letter from '../components/Letter.astro';
+import LadderTool from '../components/LadderTool.astro';
+import Rows from '../components/Rows.astro';
+import portrait from '../assets/anurag.png';
+import { links } from '../site';
+---
+<Base title="Anurag Tewari | Investing and trading, explained in plain language" description="I'm Anurag, an investor and trader in Berlin. Long-term portfolios and swing trading, explained in plain language.">
+  <section class="night hero">
+    <div class="wrap grid">
+      <div class="copy">
+        <h1>I'm Anurag.<br />I invest for the long run and trade with a plan.</h1>
+        <p class="lead soft">I live in Berlin, and I like systems. I build a portfolio I want to hold for years, and I swing trade next to it. Here I show you how I do both, in plain language.</p>
+        <Letter id="hero-email" />
+      </div>
+      <div class="fig"><div class="art"><HeroChart /></div>
+      <Image class="me" src={portrait} alt="Anurag Tewari" widths={[420, 640, 900, 1127]} sizes="(max-width: 860px) 90vw, 600px" loading="eager" fetchpriority="high" /></div>
+    </div>
+  </section>
+
+  <Speeds />
+
+  <section class="letterband"><div class="wrap band split">
+    <div>
+      <h2>A letter from me, every Sunday</h2>
+      <p class="soft">Not a news feed and not a list of tips. I write about the week the way I would tell a friend, and you can read it in five minutes.</p>
+      <div class="join"><Letter id="letter-email" label="Your email address" /></div>
+    </div>
+    <dl>
+      <div><dt>A note from me</dt><dd>What I'm thinking about, learning, or changing my mind on.</dd></div>
+      <div><dt>One chart</dt><dd>The picture that mattered this week, from the US or Europe, and the level I'm watching.</dd></div>
+      <div><dt>One idea you can use</dt><dd>A rule or a way of thinking that works with any broker and any amount.</dd></div>
+      <div><dt>One mistake</dt><dd>Something I'd do differently, and why.</dd></div>
+    </dl>
+  </div></section>
+
+  <section class="band toolband">
+    <div class="wrap">
+      <div class="head">
+        <h2>Plan your steps before the price moves</h2>
+        <p class="soft">Put in an amount and see what you would buy at each step, and what your average price becomes. This is the same idea as in the chart at the top.</p>
+      </div>
+      <LadderTool />
+      <p class="after"><a href="/tools#position-size">Trading with a stop? Work out your position size</a></p>
+    </div>
+  </section>
+
+  <section class="band wrap">
+    <div class="head"><h2>Read this first</h2></div>
+    <Rows />
+  </section>
+
+  <section class="night band"><div class="wrap story">
+    <h2>Why I do this</h2>
+    <div>
+      <p>My background is in engineering and business. For more than ten years I've worked in places where you decide with data and live with the result. Markets are the same test, only more honest, because the answer comes with a price.</p>
+      <p>I've bought too much at once, at the wrong price, and held on because I didn't want to take the loss. My rules came out of that. I share them so you can skip some of that.</p>
+      <p><a href="/about">More about me</a></p>
+    </div>
+  </div></section>
+
+  <section class="watch"><div class="wrap band">
+    <div>
+      <h2>I explain it on YouTube too</h2>
+      <p class="soft">Longer walkthroughs with charts and worked examples: how to build a portfolio, how to buy gold, silver and platinum without chasing the top, and how to keep track of your money.</p>
+    </div>
+    <a class="btn" href={links.youtube}>Watch on YouTube</a>
+  </div></section>
+</Base>
+<style>
+  .hero { position: relative; overflow: hidden; background: radial-gradient(60% 90% at 76% 62%, #2b3947 0%, #18212b 45%, var(--night) 78%); }
+  .art { position: absolute; inset: 0 0 0 max(54%, calc(50% + 40px)); }
+  .grid { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr); gap: 32px; align-items: end; }
+  .copy { position: relative; padding-block: clamp(48px, 7vw, 96px); }
+  .lead { margin: 24px 0 34px; font-size: 1.16rem; max-width: 54ch; }
+  .me { position: relative; display: block; width: 118%; max-width: none; height: auto; margin-left: -4%; }
+  .head { max-width: 640px; margin-bottom: 36px; }
+  .head p { margin-top: 14px; }
+  .toolband { background: #e6eaee; }
+  .split { display: grid; grid-template-columns: 1fr 1fr; gap: 48px 72px; align-items: start; }
+  .split .soft { margin-top: 14px; }
+  .join { margin-top: 32px; }
+  .split dl { margin: 0; }
+  .split dl div { padding-block: 18px; border-top: 1px solid var(--line); }
+  .split dl div:first-child { border-top: 0; padding-top: 6px; }
+  .split dt { font-weight: 650; font-stretch: 112%; }
+  .split dd { margin: 4px 0 0; color: var(--soft); }
+  .story { display: grid; grid-template-columns: .8fr 1.2fr; gap: 24px 72px; }
+  .story p { font-size: 1.16rem; max-width: 60ch; }
+  .story p + p { margin-top: 1em; }
+  .after { margin-top: 24px; }
+  .watch .wrap { display: flex; justify-content: space-between; align-items: center; gap: 28px 64px; flex-wrap: wrap; }
+  .watch .wrap > div { flex: 1 1 420px; }
+  .watch p { margin-top: 14px; max-width: 60ch; }
+  @media (max-width: 860px) {
+    .grid { grid-template-columns: minmax(0, 1fr); gap: 0; }
+    .hero { background: radial-gradient(110% 34% at 50% 84%, #2b3947 0%, var(--night) 100%); }
+    .copy { padding-bottom: 8px; }
+    .fig { position: relative; padding-top: 80px; margin-inline: calc(-1 * var(--gut)); }
+    .art { inset: 0; }
+    .me { width: min(100%, 460px); margin: 0 auto; }
+    .split, .story { grid-template-columns: minmax(0, 1fr); }
+  }
+</style>

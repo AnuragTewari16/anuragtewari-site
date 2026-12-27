@@ -1,0 +1,70 @@
+---
+import '@fontsource-variable/archivo/wdth.css';
+import '../styles/global.css';
+import { links } from '../site';
+import { areas } from '../areas';
+interface Props { title: string; description: string; type?: string; noindex?: boolean }
+const { title, description, type = 'website', noindex = false } = Astro.props;
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const canonical = new URL(path, Astro.site);
+const nav = [...areas.map((a) => [`/${a.slug}`, a.name]), ['/writing', 'Writing'], ['/tools', 'Tools'], ['/about', 'About']];
+const person = {
+  '@context': 'https://schema.org', '@type': 'Person', name: 'Anurag Tewari', url: 'https://www.anuragtewari.com',
+  sameAs: [links.youtube, links.linkedin, links.instagram],
+};
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#10161d" />
+    <meta property="og:type" content={type} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL('/og.jpg', Astro.site)} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(person)} />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="night">
+      <div class="wrap top">
+        <a class="name" href="/">Anurag Tewari</a>
+        <nav class="wide" aria-label="Main">
+          {nav.map(([href, label]) => <a href={href} aria-current={path.startsWith(href) ? 'page' : undefined}>{label}</a>)}
+        </nav>
+        <details class="menu">
+          <summary>Menu</summary>
+          <nav aria-label="Main">
+            {nav.map(([href, label]) => <a href={href} aria-current={path.startsWith(href) ? 'page' : undefined}>{label}</a>)}
+            <a href={links.youtube}>YouTube</a>
+          </nav>
+        </details>
+      </div>
+    </header>
+    <main id="main"><slot /></main>
+    <footer class="night foot">
+      <div class="wrap">
+        <p class="soft">© {new Date().getFullYear()} Anurag Tewari. My own opinions, for education only, not financial advice. Investing and trading can lose you money. My only official channels are the ones linked here, and I never message people to offer trades.</p>
+        <div>
+          <ul>
+            <li><a href={links.youtube}>YouTube</a></li>
+            <li><a href={links.linkedin}>LinkedIn</a></li>
+            <li><a href={links.instagram}>Instagram</a></li>
+          </ul>
+          <ul>
+            <li><a href="/impressum">Impressum</a></li>
+            <li><a href="/privacy">Privacy</a></li>
+          </ul>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

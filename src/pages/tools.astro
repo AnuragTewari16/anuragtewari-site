@@ -1,0 +1,26 @@
+---
+import Base from '../layouts/Base.astro';
+import LadderTool from '../components/LadderTool.astro';
+import SizeTool from '../components/SizeTool.astro';
+---
+<Base title="Tools | Anurag Tewari" description="Two free calculators: plan your buying steps, and work out how many shares to buy.">
+  <div class="band wrap">
+    <h1>Tools</h1>
+    <p class="soft intro">Two calculators for the two questions I ask before I buy. They work in any currency, and the numbers you type stay in your browser.</p>
+    <section id="buying-steps">
+      <h2>At which prices do I buy?</h2>
+      <p class="soft">For long-term investments. Split one amount into steps and see your average price as it falls. Fees are not included.</p>
+      <LadderTool />
+    </section>
+    <section id="position-size">
+      <h2>How many shares do I buy?</h2>
+      <p class="soft">For trades with a stop. Start with what you accept to lose, and the size follows. A real stop can fill at a worse price than you set.</p>
+      <SizeTool />
+    </section>
+  </div>
+</Base>
+<style>
+  .intro { margin-top: 16px; max-width: 58ch; }
+  section { margin-top: 64px; scroll-margin-top: 24px; }
+  section > p { margin: 12px 0 28px; max-width: 62ch; }
+</style>

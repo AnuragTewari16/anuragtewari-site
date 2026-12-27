@@ -1,0 +1,32 @@
+---
+import Base from '../layouts/Base.astro';
+import { links } from '../site';
+---
+<Base title="About | Anurag Tewari" description="Who I am, why I write about markets, and how to reach me.">
+  <div class="band wrap">
+    <h1>About me</h1>
+    <div class="prose">
+      <p>I'm Anurag. I live in Berlin, and my background is in engineering and business. For more than ten years I've worked in jobs where decisions are made with data and mistakes have consequences.</p>
+      <p>That is also how I came to look at markets. You have to say what you believe, decide how much you put behind it, and live with the result. I like that honesty.</p>
+      <p>This site and my YouTube channel are where I share what I learn. I follow US and European markets. I invest for the long run, and I trade with rules I can repeat.</p>
+      <p>I value clarity over hype, systems over shortcuts, and long-term thinking over quick wins. I'm not a financial advisor.</p>
+      <h2 id="contact">Say hello</h2>
+      <p>Ideas for a collaboration, a podcast, or just a question about something I made: write to me at <a href={`mailto:${links.email}`}>{links.email}</a>. I share how I invest and trade so you can learn from it. I don't give personal investment advice, and I don't manage money for others.</p>
+    </div>
+  <section class="rulesec">
+    <h2>How I put money to work</h2>
+    <div class="rules">
+      <div><h3>I buy in steps, never all at once</h3><p class="soft">Nobody knows where the bottom is. So I decide the full amount first, split it, and buy more as the price falls.</p></div>
+      <div><h3>I decide where I'm wrong before I buy</h3><p class="soft">For a trade, that price tells me how much I can buy. One bad trade should be annoying, not expensive.</p></div>
+      <div><h3>I don't let one idea run the portfolio</h3><p class="soft">Ten chip stocks are one bet with ten names. I count positions by what moves them, not by how many there are.</p></div>
+      <div><h3>I trim when everyone is excited</h3><p class="soft">When a price runs away and everybody wants in, I sell a little. I don't sell the whole position. The next dip is for buying again.</p></div>
+    </div>
+  </section>
+
+  </div>
+</Base>
+<style>.prose { margin-top: 32px; font-size: 1.12rem; }
+  .rulesec { margin-top: 72px; }
+  .rules { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 32px 56px; margin-top: 32px; }
+  .rules p { margin-top: 8px; max-width: 50ch; }
+</style>

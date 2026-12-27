@@ -1,0 +1,21 @@
+---
+import Base from '../layouts/Base.astro';
+import { impressum, links } from '../site';
+const ready = impressum.name && impressum.address.length > 0;
+---
+<Base title="Impressum | Anurag Tewari" description="Legal notice." noindex>
+  <div class="band wrap prose">
+    <h1>Impressum</h1>
+    <h2>Angaben gemäß § 5 DDG</h2>
+    {ready
+      ? <p>{impressum.name}{impressum.address.map((l) => <><br />{l}</>)}</p>
+      : <p><strong>Preview: name and postal address are added before this goes live.</strong></p>}
+    <h2>Kontakt</h2>
+    <p>E-Mail: <a href={`mailto:${links.email}`}>{links.email}</a>{impressum.phone && <><br />Telefon: {impressum.phone}</>}</p>
+    <h2>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h2>
+    {ready
+      ? <p>{impressum.name}, Anschrift wie oben</p>
+      : <p>Name and address as above.</p>}
+    <p>This legal notice also applies to my YouTube channel, <a href={links.youtube}>@Anurag_Tewari</a>.</p>
+  </div>
+</Base>

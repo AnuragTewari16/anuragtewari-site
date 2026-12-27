@@ -1,0 +1,13 @@
+---
+import { getCollection } from 'astro:content';
+const { area } = Astro.props;
+const posts = (await getCollection('writing', (p) => !area || p.data.areas.includes(area))).sort((a, b) => +b.data.date - +a.data.date);
+---
+<ul class="rows">
+  {posts.map((p) => (
+    <li><a href={`/writing/${p.id}`}>
+      <span class="soft">{p.data.topic}</span>
+      <div><h3>{p.data.title}</h3><p>{p.data.summary}</p></div>
+    </a></li>
+  ))}
+</ul>

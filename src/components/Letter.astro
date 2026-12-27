@@ -1,0 +1,26 @@
+---
+import { links, newsletterAction, showNewsletter } from '../site';
+const { id, label = "The Sunday Letter: one email a week on markets and how I'm thinking about them." } = Astro.props;
+---
+{showNewsletter ? (
+  <form class="letter" action={newsletterAction || undefined} method="post">
+    <label for={id}>{label}</label>
+    <div>
+      <input id={id} name="EMAIL" type="email" autocomplete="email" placeholder="you@example.com" required disabled={!newsletterAction} />
+      <button class="btn" disabled={!newsletterAction}>Get the letter</button>
+    </div>
+    <p class="soft">{newsletterAction
+      ? <>Free. You confirm by email first, and can leave with one click. <a href="/privacy">How I handle your data</a>.</>
+      : 'Preview: this form is switched off until the newsletter service is connected.'}</p>
+  </form>
+) : (
+  <a class="btn" href={links.youtube}>Watch on YouTube</a>
+)}
+<style>
+  .letter { max-width: 520px; }
+  label { display: block; font-weight: 550; margin-bottom: 14px; }
+  div { display: flex; gap: 10px; flex-wrap: wrap; }
+  input { flex: 1 1 220px; width: auto; }
+  input:disabled { background: #e4e8ec; }
+  p { margin-top: 12px; font-size: .95rem; }
+</style>
