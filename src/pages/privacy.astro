@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import { links, showNewsletter } from '../site';
+import { links, newsletterAction } from '../site';
 ---
 <Base title="Privacy | Anurag Tewari" description="What data this site uses, and your rights." noindex>
   <div class="band wrap prose">
@@ -9,12 +9,12 @@ import { links, showNewsletter } from '../site';
     <h2>Who is responsible</h2>
     <p>Anurag Tewari. My address is in the <a href="/impressum">Impressum</a>, and you can reach me at <a href={`mailto:${links.email}`}>{links.email}</a>.</p>
     <h2>When you open a page</h2>
-    <p>The site is hosted by Vercel Inc., USA. To send you a page and keep the service secure, Vercel processes your IP address, the time, the page you asked for and basic details about your browser. The legal basis is my legitimate interest in running a secure website (Art. 6(1)(f) GDPR). Some of this data can be processed in the USA. Vercel describes its safeguards and how long it keeps data in its <a href="https://vercel.com/legal/privacy-policy">privacy policy</a>.</p>
+    <p>This site is hosted by Vercel Inc. in the USA. When you open a page, Vercel receives your IP address, the time, the page you asked for and basic details about your browser and device. This is needed to send you the page and keep the site secure. The legal basis is my legitimate interest in running a secure website (Art. 6(1)(f) GDPR). Your data can be processed in the USA. Vercel is certified under the EU-U.S. Data Privacy Framework, which the EU accepts as a basis for such transfers. Vercel explains how it handles and keeps data in its <a href="https://vercel.com/legal/privacy-notice">privacy notice</a>.</p>
     <h2>When you use a calculator</h2>
     <p>The numbers you type are worked out in your own browser. They are not sent to me or anyone else.</p>
     <h2>When you write to me</h2>
-    <p>I use your email address and message to answer you (Art. 6(1)(f) GDPR), and delete them once they are no longer needed. My mailbox is run by Microsoft (Outlook).</p>
-    {showNewsletter && <>
+    <p>I use your email address and message to answer you (Art. 6(1)(f) GDPR), and delete them once they are no longer needed. My mailbox is run by Microsoft (Outlook). Microsoft may also process this data in the USA.</p>
+    {newsletterAction && <>
       <h2>When you join the newsletter</h2>
       <p>I use your email address to send you the letter, only after you confirm it by email (Art. 6(1)(a) GDPR). You can leave at any time with the link in every letter. <strong>Preview: the name of the newsletter service is added here once it is chosen.</strong></p>
     </>}
