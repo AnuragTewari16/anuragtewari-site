@@ -28,7 +28,7 @@ import { areas } from '../areas';
   header { max-width: 640px; padding-top: clamp(64px, 9vw, 120px); }
   header p { margin-top: 14px; }
   .cols { display: grid; grid-template-columns: minmax(0, .62fr) minmax(0, 1.38fr); gap: 72px; }
-  .stage { order: 2; position: sticky; top: 0; height: 100vh; height: 100svh; display: grid; align-items: center; margin-right: calc(-1 * max(0px, (100vw - var(--wrap)) / 2 - var(--gut))); }
+  .stage { order: 2; position: sticky; top: 0; height: 100vh; height: 100svh; padding-top: 56px; display: grid; align-items: center; margin-right: calc(-1 * max(0px, (100vw - var(--wrap)) / 2 - var(--gut))); }
   canvas { display: block; width: 100%; height: min(74vh, 640px); }
   article { min-height: 100vh; display: grid; align-content: center; gap: 14px; }
   h3 { font-size: clamp(1.7rem, 3vw, 2.3rem); line-height: 1.1; }
@@ -41,7 +41,9 @@ import { areas } from '../areas';
     .speeds { --fade: 280px; }
     header { min-height: 280px; padding-bottom: 40px; }
     .cols { display: block; }
-    .stage { height: 50vh; height: 50svh; margin-inline: calc(-1 * var(--gut)); background: var(--night); border-bottom: 1px solid var(--night-line); z-index: 1; }
+    /* Leaves room for the bar while it is showing. */
+    .stage { top: 68px; transition: top .25s; padding-top: 0; height: 50vh; height: 50svh; margin-inline: calc(-1 * var(--gut)); background: var(--night); border-bottom: 1px solid var(--night-line); z-index: 1; }
+    :global(.bar-away) .stage { top: 0; }
     canvas { height: 100%; }
     article { min-height: 62vh; }
   }
