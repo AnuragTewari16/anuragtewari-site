@@ -58,7 +58,7 @@ input, select {
 
 /* header */
 .top { display: flex; align-items: center; justify-content: space-between; gap: 8px 28px; flex-wrap: wrap; padding-block: 18px; }
-.name { font-weight: 700; font-stretch: 112%; font-size: 1.15rem; text-decoration: none; letter-spacing: -.01em; }
+.name img { display: block; width: clamp(150px, 53vw, 244px); height: auto; }
 .top nav { display: flex; align-items: center; gap: clamp(16px, 3vw, 30px); }
 .top nav a { text-decoration: none; padding-block: 10px; }
 .top nav a:hover, .top nav a[aria-current] { text-decoration: underline; text-decoration-color: var(--gold); text-decoration-thickness: 2px; }
