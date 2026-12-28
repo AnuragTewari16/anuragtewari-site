@@ -1,6 +1,6 @@
 // The menu entry that holds the strategies. Nobody can join yet, so the note says so.
 // Once the community opens, change both here.
-export const community = { label: 'Community', note: 'Not open yet. For now, see how I work.' };
+export const community = { label: 'Join the community', note: 'Not open yet. For now, see how I work.' };
 
 // Each area gets a page, a menu entry and a step in the zooming chart.
 // `brand` is the name of the strategy. Change it here and it changes everywhere.
