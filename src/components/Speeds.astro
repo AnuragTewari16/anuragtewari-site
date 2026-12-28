@@ -20,7 +20,11 @@ import { areas } from '../areas';
   </div>
 </section>
 <style>
-  .speeds { border-top: 1px solid var(--night-line); }
+  .speeds {
+    --night: #0f2a22; --night-2: #17382e; --night-line: #2a4a41; --night-soft: #b3c2ba;
+    --fade: 60vh;
+    background: linear-gradient(#10161d 0, var(--night) var(--fade));
+  }
   header { max-width: 640px; padding-top: clamp(64px, 9vw, 120px); }
   header p { margin-top: 14px; }
   .cols { display: grid; grid-template-columns: minmax(0, .62fr) minmax(0, 1.38fr); gap: 72px; }
@@ -33,6 +37,9 @@ import { areas } from '../areas';
   article .ai { padding-left: 16px; border-left: 2px solid var(--gold); font-size: 1rem; }
   article a { justify-self: start; font-weight: 600; padding-block: 8px; }
   @media (max-width: 860px) {
+    /* The chart has a solid background here, so the fade ends before it starts. */
+    .speeds { --fade: 280px; }
+    header { min-height: 280px; padding-bottom: 40px; }
     .cols { display: block; }
     .stage { height: 50vh; height: 50svh; margin-inline: calc(-1 * var(--gut)); background: var(--night); border-bottom: 1px solid var(--night-line); z-index: 1; }
     canvas { height: 100%; }

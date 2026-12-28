@@ -77,10 +77,13 @@ const top = daily.slice(780, 880).reduce((a, b) => (b.h > a.h ? b : a));
 const CLOSE = 120 / MINUTES;
 const WINDOWS = [CLOSE, 100, DAYS];
 const CAPTIONS = ['1-minute candles, two hours', 'Daily candles, five months', 'Weekly candles, four years'];
-const C = { up: '#35bd86', down: '#e2555f', gold: '#ffc83d', wrong: '#ff8576', soft: '#aab5c0', night: '#10161d' };
+const C = { up: '#35bd86', down: '#e2555f', gold: '#ffc83d', wrong: '#ff8576' };
 
 export function zoomChart(canvas: HTMLCanvasElement) {
   const ctx = canvas.getContext('2d')!;
+  // The background colors come from the section the chart sits in.
+  const css = getComputedStyle(canvas);
+  const night = css.getPropertyValue('--night').trim(), panel = css.getPropertyValue('--night-2').trim(), soft = css.getPropertyValue('--night-soft').trim();
   let W = 0, H = 0, target = 0, p = 0, lo = NaN, hi = NaN, raf = 0;
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -125,7 +128,7 @@ export function zoomChart(canvas: HTMLCanvasElement) {
     const size = small ? 13 : 15;
     ctx.font = `600 ${size}px "Archivo Variable", sans-serif`;
     const text = (s: string, tx: number, ty: number, color: string, align: CanvasTextAlign = 'left') => {
-      ctx.textAlign = align; ctx.lineJoin = 'round'; ctx.lineWidth = 5; ctx.strokeStyle = C.night;
+      ctx.textAlign = align; ctx.lineJoin = 'round'; ctx.lineWidth = 5; ctx.strokeStyle = night;
       ctx.strokeText(s, tx, ty); ctx.fillStyle = color; ctx.fillText(s, tx, ty);
     };
     const line = (x0: number, x1: number, v: number, color: string, dash: number[] = []) => {
@@ -133,7 +136,7 @@ export function zoomChart(canvas: HTMLCanvasElement) {
       ctx.beginPath(); ctx.moveTo(x0, y(v)); ctx.lineTo(x1, y(v)); ctx.stroke(); ctx.setLineDash([]);
     };
     const dot = (tx: number, ty: number) => {
-      ctx.fillStyle = C.night; ctx.beginPath(); ctx.arc(tx, ty, 8, 0, 7); ctx.fill();
+      ctx.fillStyle = night; ctx.beginPath(); ctx.arc(tx, ty, 8, 0, 7); ctx.fill();
       ctx.fillStyle = C.gold; ctx.beginPath(); ctx.arc(tx, ty, 5.5, 0, 7); ctx.fill();
     };
     const show = (i: number) => (ctx.globalAlpha = clamp(1.35 - Math.abs(p - i) * 6));
@@ -154,13 +157,13 @@ export function zoomChart(canvas: HTMLCanvasElement) {
       const all = group(today, 0, 0), pad = (all.h - all.l) * 0.14;
       const sx: Scale = (t) => mix(bx0 + 10, bx1 - 10, t - (DAYS - 1));
       const sy: Scale = (v) => mix(by1, by0, (v - all.l + pad) / (all.h - all.l + 2 * pad));
-      ctx.fillStyle = '#18212b'; ctx.fillRect(bx0, by0, bx1 - bx0, by1 - by0);
+      ctx.fillStyle = panel; ctx.fillRect(bx0, by0, bx1 - bx0, by1 - by0);
       ctx.globalAlpha = alpha * 0.16; ctx.fillStyle = C.gold; ctx.fillRect(sx(DAYS - CLOSE), by0, sx(DAYS) - sx(DAYS - CLOSE), by1 - by0);
       candles(today, alpha, sx, sy);
       ctx.globalAlpha = alpha;
       if (!small) {
         ctx.font = `500 ${size - 1}px "Archivo Variable", sans-serif`;
-        text('5-minute candles, one day', bx0, by1 + size + 10, C.soft);
+        text('5-minute candles, one day', bx0, by1 + size + 10, soft);
         ctx.font = `600 ${size}px "Archivo Variable", sans-serif`;
       }
     }
@@ -185,10 +188,10 @@ export function zoomChart(canvas: HTMLCanvasElement) {
       dot(tx, ty); text('I trim a little', tx - 14, ty + 5, C.gold, 'right');
     }
     ctx.font = `500 ${size - 1}px "Archivo Variable", sans-serif`;
-    if (small && show(0)) text('5-minute candles, one day', left + 8, H - 12, C.soft);
-    CAPTIONS.forEach((s, i) => { if (show(i)) text(s, left + (small ? 8 : 0), ch0 - 12, C.soft); });
+    if (small && show(0)) text('5-minute candles, one day', left + 8, H - 12, soft);
+    CAPTIONS.forEach((s, i) => { if (show(i)) text(s, left + (small ? 8 : 0), ch0 - 12, soft); });
     ctx.globalAlpha = 1;
-    text('Made-up example', W - right, H - 12, C.soft, 'right');
+    text('Made-up example', W - right, H - 12, soft, 'right');
     return Math.abs(lo - a) + Math.abs(hi - b) > 0.02 * (b - a);
   }
 
