@@ -77,7 +77,7 @@ const top = daily.slice(780, 880).reduce((a, b) => (b.h > a.h ? b : a));
 const CLOSE = 120 / MINUTES;
 const WINDOWS = [CLOSE, 100, DAYS];
 const CAPTIONS = ['1-minute candles, two hours', 'Daily candles, five months', 'Weekly candles, four years'];
-const C = { up: '#e6ebf0', down: '#64758a', gold: '#ffc83d', wrong: '#ff8576', soft: '#aab5c0', night: '#10161d' };
+const C = { up: '#35bd86', down: '#e2555f', gold: '#ffc83d', wrong: '#ff8576', soft: '#aab5c0', night: '#10161d' };
 
 export function zoomChart(canvas: HTMLCanvasElement) {
   const ctx = canvas.getContext('2d')!;

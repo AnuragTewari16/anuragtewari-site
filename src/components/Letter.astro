@@ -1,6 +1,6 @@
 ---
 import { links, newsletterAction, showNewsletter } from '../site';
-const { id, label = 'Get what I learn by email: what worked, what didn’t, and one idea you can use.' } = Astro.props;
+const { id, label = 'The latest in AI and finance, by email, in plain language.' } = Astro.props;
 ---
 {showNewsletter ? (
   <form class="letter" action={newsletterAction || undefined} method="post">

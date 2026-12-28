@@ -1,9 +1,13 @@
+// The menu entry that holds the strategies. Nobody can join yet, so the note says so.
+// Once the community opens, change both here.
+export const community = { label: 'Community', note: 'Not open yet. For now, see how I work.' };
+
 // Each area gets a page, a menu entry and a step in the zooming chart.
 // `brand` is the name of the strategy. Change it here and it changes everywhere.
 // `state` is the chart's speed: 0 two hours, 1 five months, 2 four years.
 export const areas = [
   {
-    slug: 'long-term', brand: 'The Vault', name: 'long-term portfolio', menu: 'Long-term', state: 2,
+    slug: 'long-term', brand: 'The Vault', name: 'long-term portfolio', state: 2,
     short: 'Built to hold for years. How I choose each part, what I check in a company besides the PE ratio, and how I manage it all.',
     ai: 'going through the fundamentals of a company.',
     lead: 'For me, this is the base for everything else. I want a portfolio I can hold for years, that has a job for every part of it, and that tells me what to do when the market falls.',
@@ -18,7 +22,7 @@ export const areas = [
     tool: { href: '/tools#buying-steps', label: 'Plan your buying steps' },
   },
   {
-    slug: 'swing-trading', brand: 'The Swing Desk', name: 'swing trades', menu: 'Swing', state: 1,
+    slug: 'swing-trading', brand: 'The Swing Desk', name: 'swing trades', state: 1,
     short: 'Several signs have to come together before I trade. Then I keep the risk small compared to the possible gain.',
     ai: 'a second look at the chart.',
     lead: 'A swing trade lasts days or weeks. It fits around a normal working day, because the thinking happens in the evening and nobody has to watch a screen all day.',
@@ -33,7 +37,7 @@ export const areas = [
     tool: { href: '/tools#position-size', label: 'Work out your position size' },
   },
   {
-    slug: 'intraday', brand: 'The Fast Lane', name: 'intraday trades', menu: 'Intraday', state: 0,
+    slug: 'intraday', brand: 'The Fast Lane', name: 'intraday trades', state: 0,
     short: 'A catalyst, a clear side, long or short, and backtested rules. Rules that worked in the past can still lose.',
     ai: 'testing the rules on old data.',
     lead: 'An intraday trade starts and ends on the same day. Everything moves fast, so I want to know what I’m looking for before the move starts.',

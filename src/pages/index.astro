@@ -4,7 +4,7 @@ import Base from '../layouts/Base.astro';
 import HeroChart from '../components/HeroChart.astro';
 import Speeds from '../components/Speeds.astro';
 import Letter from '../components/Letter.astro';
-import LadderTool from '../components/LadderTool.astro';
+import YouTubeIcon from '../components/YouTubeIcon.astro';
 import Rows from '../components/Rows.astro';
 import portrait from '../assets/anurag.png';
 import { links, showNewsletter } from '../site';
@@ -16,8 +16,8 @@ import { links, showNewsletter } from '../site';
       <div class="fig"><div class="art"><HeroChart /></div>
       <Image class="me" src={portrait} alt="Anurag Tewari" widths={[420, 640, 900, 1127]} sizes="(max-width: 860px) 74vw, 640px" loading="eager" fetchpriority="high" /></div>
       <div class="copy">
-        <p class="lead soft">I'm Anurag. This is where AI meets the psychology of money, in long-term investing, swing trading and intraday trading.</p>
-        <div class="actions"><a class="btn" href="#strategies">Choose your strategy</a><a class="btn ghost" href={links.youtube}>Watch on YouTube</a></div>
+        <p class="lead soft">I'm Anurag. This is where AI meets the psychology of money, be it for long-term investing, swing trading or even intraday.</p>
+        <div class="actions"><a class="btn" href="#strategies">Choose your strategy</a><a class="btn red" href={links.youtube}><YouTubeIcon />Watch on YouTube</a></div>
       </div>
     </div>
   </section>
@@ -26,35 +26,16 @@ import { links, showNewsletter } from '../site';
 
   {showNewsletter && <section class="letterband"><div class="wrap band split">
     <div>
-      <h2>Get what I learn by email</h2>
-      <p class="soft">What worked, what didn't, and one idea you can use. Free.</p>
+      <h2>The latest in AI and finance, by email</h2>
+      <p class="soft">What's new, and why it matters for your money decisions. In plain language, and free.</p>
     </div>
     <Letter id="letter-email" label="Your email address" />
   </div></section>}
-
-  <section class="band toolband">
-    <div class="wrap">
-      <div class="head">
-        <h2>Plan your steps before the price moves</h2>
-        <p class="soft">Put in an amount and see what you would buy at each step, and what your average price becomes. This is the same idea as in the long-term chart above.</p>
-      </div>
-      <LadderTool />
-      <p class="after"><a href="/tools#position-size">Trading with a stop? Work out your position size</a></p>
-    </div>
-  </section>
 
   <section class="band wrap">
     <div class="head"><h2>Read how it works</h2></div>
     <Rows />
   </section>
-
-  <section class="watch"><div class="wrap band">
-    <div>
-      <h2>Watch it on YouTube</h2>
-      <p class="soft">The longer explanations, with charts.</p>
-    </div>
-    <a class="btn" href={links.youtube}>Watch on YouTube</a>
-  </div></section>
 </Base>
 <style>
   .hero { position: relative; overflow: hidden; background: radial-gradient(60% 90% at 76% 62%, #2b3947 0%, #18212b 45%, var(--night) 78%); }
@@ -65,18 +46,11 @@ import { links, showNewsletter } from '../site';
   .fig { grid-area: fig; align-self: end; }
   .lead { margin: 24px 0 34px; font-size: 1.16rem; max-width: 50ch; }
   .actions { display: flex; flex-wrap: wrap; gap: 12px; }
-  .ghost { background: none; color: inherit; border: 1px solid var(--night-soft); }
-  .ghost:hover { background: var(--night-2); }
   .me { position: relative; display: block; width: 126%; max-width: none; height: auto; margin-left: -8%; }
+  .letterband { background: #e6eaee; }
   .head { max-width: 640px; margin-bottom: 36px; }
-  .head p { margin-top: 14px; }
-  .toolband { background: #e6eaee; }
   .split { display: grid; grid-template-columns: 1fr 1fr; gap: 32px 72px; align-items: center; }
   .split .soft { margin-top: 14px; }
-  .after { margin-top: 24px; }
-  .watch .wrap { display: flex; justify-content: space-between; align-items: center; gap: 28px 64px; flex-wrap: wrap; }
-  .watch .wrap > div { flex: 1 1 420px; }
-  .watch p { margin-top: 14px; max-width: 60ch; }
   @media (max-width: 860px) {
     .grid { min-height: 0; grid-template: 'title' 'fig' 'copy' / minmax(0, 1fr); }
     .hero { background: radial-gradient(110% 40% at 50% 46%, #2b3947 0%, var(--night) 100%); }

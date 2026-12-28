@@ -2,12 +2,14 @@
 import '@fontsource-variable/archivo/wdth.css';
 import '../styles/global.css';
 import { links } from '../site';
-import { areas } from '../areas';
+import { areas, community } from '../areas';
+import YouTubeIcon from '../components/YouTubeIcon.astro';
 interface Props { title: string; description: string; type?: string; noindex?: boolean }
 const { title, description, type = 'website', noindex = false } = Astro.props;
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 const canonical = new URL(path, Astro.site);
-const nav = [...areas.map((a) => [`/${a.slug}`, a.menu]), ['/writing', 'Blog'], ['/about', 'About']];
+const nav = [['/writing', 'Blog'], ['/tools', 'Tools'], ['/about', 'About']];
+const inArea = areas.some((a) => path === `/${a.slug}`);
 const person = {
   '@context': 'https://schema.org', '@type': 'Person', name: 'Anurag Tewari', url: 'https://www.anuragtewari.com',
   sameAs: [links.youtube, links.linkedin, links.instagram],
@@ -38,14 +40,23 @@ const person = {
       <div class="wrap top">
         <a class="name" href="/">Anurag Tewari</a>
         <nav class="wide" aria-label="Main">
+          <details class="drop">
+            <summary class:list={{ on: inArea }}>{community.label}</summary>
+            <div>
+              <p>{community.note}</p>
+              {areas.map((a) => <a href={`/${a.slug}`} aria-current={path === `/${a.slug}` ? 'page' : undefined}><strong>{a.brand}</strong><span>My {a.name}</span></a>)}
+            </div>
+          </details>
           {nav.map(([href, label]) => <a href={href} aria-current={path.startsWith(href) ? 'page' : undefined}>{label}</a>)}
-          <a class="yt" href={links.youtube}>YouTube</a>
+          <a class="yt" href={links.youtube}><YouTubeIcon red />YouTube</a>
         </nav>
         <details class="menu">
           <summary>Menu</summary>
           <nav aria-label="Main">
+            <p><strong>{community.label}</strong>{community.note}</p>
+            {areas.map((a) => <a class="sub" href={`/${a.slug}`} aria-current={path === `/${a.slug}` ? 'page' : undefined}><strong>{a.brand}</strong><span>My {a.name}</span></a>)}
             {nav.map(([href, label]) => <a href={href} aria-current={path.startsWith(href) ? 'page' : undefined}>{label}</a>)}
-            <a href={links.youtube}>YouTube</a>
+            <a class="yt" href={links.youtube}><YouTubeIcon red />YouTube</a>
           </nav>
         </details>
       </div>
@@ -68,5 +79,14 @@ const person = {
         </div>
       </div>
     </footer>
+    <script>
+      const drop = document.querySelector<HTMLDetailsElement>('.drop')!;
+      addEventListener('click', (e) => { if (!drop.contains(e.target as Node)) drop.open = false; });
+      addEventListener('keydown', (e) => {
+        if (e.key !== 'Escape' || !drop.open) return;
+        drop.open = false;
+        drop.querySelector('summary')!.focus();
+      });
+    </script>
   </body>
 </html>

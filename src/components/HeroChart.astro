@@ -51,8 +51,8 @@ const links = nodes.flatMap((a, i) => nodes.slice(i + 1).filter((b) => Math.hypo
   svg { will-change: transform; }
   .link { stroke: #5c7389; stroke-width: 1; opacity: .3; }
   .node { fill: #8fa6bb; opacity: .5; animation: pulse 6s ease-in-out infinite; animation-delay: calc(var(--i) * -.7s); }
-  .bar { fill: #4a5969; animation: on .3s ease-out both; animation-delay: calc(var(--i) * 32ms); }
-  .bar.up { fill: #b9c4cf; }
+  .bar { fill: var(--candle-down); opacity: .9; animation: on .3s ease-out both; animation-delay: calc(var(--i) * 32ms); }
+  .bar.up { fill: var(--candle-up); }
   .dip line { stroke: var(--gold); stroke-width: 2; opacity: .55; }
   .dip circle { fill: var(--gold); }
   .dip { animation: on .4s ease-out both; animation-delay: calc(.6s + var(--i) * .35s); }

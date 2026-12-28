@@ -1,0 +1,9 @@
+---
+// The play button. `red` shows it the way YouTube does, otherwise it takes the text color.
+const { red = false } = Astro.props;
+---
+<svg viewBox="0 0 28 20" width="28" height="20" aria-hidden="true">
+  <rect width="28" height="20" rx="5.5" fill={red ? '#ff0033' : '#ffffff'} />
+  <path d="M11.2 5.7v8.6l7.4-4.3z" fill={red ? '#ffffff' : 'var(--yt)'} />
+</svg>
+<style>svg { flex: none; }</style>
