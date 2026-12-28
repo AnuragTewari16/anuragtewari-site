@@ -1,5 +1,7 @@
-// One made-up price history, drawn at three speeds: 5-minute candles of the last
-// day, daily candles of the last months, weekly candles of the last four years.
+// One made-up price history, drawn at three speeds: 1-minute candles of the last
+// two hours (with the whole day in 5-minute candles next to them), daily candles
+// of the last months, weekly candles of the last four years.
+type Scale = (v: number) => number;
 type Bar = { t: number; w: number; o: number; h: number; l: number; c: number };
 
 const DAYS = 1008, PER_DAY = 78, FINE_DAYS = 10;
@@ -32,27 +34,32 @@ for (let d = 0; d < DAYS - 1; d++) {
 }
 
 const fine: Bar[] = [];
-const last: [number, number][] = [[0, 114.7], [2, 115.4], [4, 114.5], [6, 115.3], [10, 116.3], [15, 115.8], [26, 117.2], [34, 116.7], [48, 118.3], [58, 117.7], [70, 118.8], [78, 118.5]];
-for (let d = DAYS - FINE_DAYS; d < DAYS; d++) {
+for (let d = DAYS - FINE_DAYS; d < DAYS - 1; d++) {
   const day = daily[d];
-  let p = day ? day.o : 114.7, n = 0;
+  let p = day.o, n = 0;
   for (let i = 0; i < PER_DAY; i++) {
     const f = (i + 1) / PER_DAY;
     n = n * 0.8 + wave() * 0.13;
-    let c: number;
-    if (day) c = clamp(mix(day.o, day.c, f) + n * 2.2 * Math.sin(Math.PI * f), day.l, day.h);
-    else {
-      const k = last.findIndex(([x]) => x >= i + 1), [x0, y0] = last[k - 1], [x1, y1] = last[k];
-      c = 114.6 + 0.6 * (mix(y0, y1, (i + 1 - x0) / (x1 - x0)) - 114.6) + n * 0.33;
-    }
-    const lo = day ? day.l : 114.3, wick = 0.09;
-    fine.push({ t: d + i / PER_DAY, w: 1 / PER_DAY, o: p, c, h: Math.max(p, c) + rnd() * wick, l: Math.max(lo, Math.min(p, c) - rnd() * wick) });
+    const c = clamp(mix(day.o, day.c, f) + n * 2.2 * Math.sin(Math.PI * f), day.l, day.h), wick = 0.09;
+    fine.push({ t: d + i / PER_DAY, w: 1 / PER_DAY, o: p, c, h: Math.max(p, c) + rnd() * wick, l: Math.max(day.l, Math.min(p, c) - rnd() * wick) });
     p = c;
   }
 }
 const group = (bars: Bar[], t: number, w: number): Bar => ({
   t, w, o: bars[0].o, c: bars[bars.length - 1].c, h: Math.max(...bars.map((b) => b.h)), l: Math.min(...bars.map((b) => b.l)),
 });
+// The last day, minute by minute: quiet, a catalyst, a dip, and on it goes.
+const MINUTES = PER_DAY * 5, NEWS = 302;
+const lastDay: [number, number][] = [[0, 114.7], [30, 115], [70, 114.75], [120, 115.05], [180, 114.8], [240, 115], [NEWS, 114.9], [312, 116.1], [318, 116.25], [332, 115.72], [352, 116.6], [362, 116.4], [390, 117.15]];
+const minutes: Bar[] = [];
+for (let i = 0, p = 114.7, n = 0; i < MINUTES; i++) {
+  const k = lastDay.findIndex(([x]) => x >= i + 1), [x0, y0] = lastDay[k - 1], [x1, y1] = lastDay[k];
+  n = n * 0.75 + wave() * 0.05;
+  const c = mix(y0, y1, (i + 1 - x0) / (x1 - x0)) + n;
+  minutes.push({ t: DAYS - 1 + i / MINUTES, w: 1 / MINUTES, o: p, c, h: Math.max(p, c) + rnd() * 0.035, l: Math.min(p, c) - rnd() * 0.035 });
+  p = c;
+}
+for (let i = 0; i < PER_DAY; i++) fine.push(group(minutes.slice(i * 5, i * 5 + 5), DAYS - 1 + i / PER_DAY, 1 / PER_DAY));
 const today = fine.slice(-PER_DAY);
 daily.push(group(today, DAYS - 1, 1));
 const weekly: Bar[] = [];
@@ -60,15 +67,16 @@ for (let d = 0; d + 5 <= DAYS; d += 5) weekly.push(group(daily.slice(d, d + 5), 
 weekly.push(group(daily.slice(1005), 1005, 3));
 
 // What gets marked at each speed.
-const open = group(today.slice(0, 6), 0, 0);
-const breakout = today.find((b, i) => i >= 6 && b.c > open.h)!;
+const dip = minutes.slice(322, 342).reduce((a, b) => (b.l < a.l ? b : a));
+const wrong = dip.l - 0.36;
 const zone = [109.6, 111.9];
 const touch = daily.slice(995, 1005).reduce((a, b) => (b.l < a.l ? b : a));
 const steps = [90, 80, 70, 62].map((y) => ({ y, t: daily.find((b) => b.t > 325 && b.l <= y)!.t }));
 const top = daily.slice(780, 880).reduce((a, b) => (b.h > a.h ? b : a));
 
-const WINDOWS = [1, 100, DAYS];
-const CAPTIONS = ['5-minute candles, one day', 'Daily candles, five months', 'Weekly candles, four years'];
+const CLOSE = 120 / MINUTES;
+const WINDOWS = [CLOSE, 100, DAYS];
+const CAPTIONS = ['1-minute candles, two hours', 'Daily candles, five months', 'Weekly candles, four years'];
 const C = { up: '#e6ebf0', down: '#64758a', gold: '#ffc83d', wrong: '#ff8576', soft: '#aab5c0', night: '#10161d' };
 
 export function zoomChart(canvas: HTMLCanvasElement) {
@@ -86,21 +94,24 @@ export function zoomChart(canvas: HTMLCanvasElement) {
 
   function draw() {
     const small = W < 480, right = small ? 14 : 28, left = small ? 4 : 0, topPad = 24, bottom = 44;
+    // At the fastest speed the chart makes room for a second one: beside it, or below it on a phone.
+    const split = smooth(clamp(1 - p / 0.3));
+    const cw0 = small ? W : mix(W, W * 0.62, split), ch0 = small ? mix(H, H * 0.6, split) : H;
     const seg = Math.min(1, Math.floor(p));
     const w = Math.exp(mix(Math.log(WINDOWS[seg]), Math.log(WINDOWS[seg + 1]), p - seg));
     const [a, b] = range(w);
     const k = Number.isNaN(lo) || still ? 1 : 0.16;
     lo = Number.isNaN(lo) ? a : mix(lo, a, k); hi = Number.isNaN(hi) ? b : mix(hi, b, k);
-    const x = (t: number) => left + ((t - (DAYS - w)) / w) * (W - left - right);
-    const y = (v: number) => topPad + (1 - (v - lo) / (hi - lo)) * (H - topPad - bottom);
+    const x = (t: number) => left + ((t - (DAYS - w)) / w) * (cw0 - left - right);
+    const y = (v: number) => topPad + (1 - (v - lo) / (hi - lo)) * (ch0 - topPad - bottom);
 
     ctx.clearRect(0, 0, W, H);
-    const candles = (bars: Bar[], alpha: number) => {
+    const candles = (bars: Bar[], alpha: number, x: Scale, y: Scale) => {
       if (alpha <= 0) return;
       ctx.globalAlpha = alpha;
       for (const q of bars) {
         const x0 = x(q.t), x1 = x(q.t + q.w);
-        if (x1 < 0 || x0 > W) continue;
+        if (x1 < 0) continue;
         const cw = x1 - x0, bw = Math.max(1, cw * 0.64), mid = (x0 + x1) / 2;
         ctx.fillStyle = q.c >= q.o ? C.up : C.down;
         ctx.fillRect(mid - Math.min(0.75, bw / 2), y(q.h), Math.min(1.5, bw), y(q.l) - y(q.h));
@@ -108,8 +119,8 @@ export function zoomChart(canvas: HTMLCanvasElement) {
         ctx.fillRect(mid - bw / 2, yt, bw, Math.max(1.2, y(Math.min(q.o, q.c)) - yt));
       }
     };
-    const f1 = clamp((w - 4) / 4), f2 = clamp((w - 230) / 170);
-    candles(fine, 1 - f1); candles(daily, f1 * (1 - f2)); candles(weekly, f2);
+    const f0 = clamp((w - 0.45) / 0.5), f1 = clamp((w - 4) / 4), f2 = clamp((w - 230) / 170);
+    candles(minutes, 1 - f0, x, y); candles(fine, f0 * (1 - f1), x, y); candles(daily, f1 * (1 - f2), x, y); candles(weekly, f2, x, y);
 
     const size = small ? 13 : 15;
     ctx.font = `600 ${size}px "Archivo Variable", sans-serif`;
@@ -126,16 +137,32 @@ export function zoomChart(canvas: HTMLCanvasElement) {
       ctx.fillStyle = C.gold; ctx.beginPath(); ctx.arc(tx, ty, 5.5, 0, 7); ctx.fill();
     };
     const show = (i: number) => (ctx.globalAlpha = clamp(1.35 - Math.abs(p - i) * 6));
-    const edge = W - right;
+    const edge = cw0 - right;
 
     if (show(0)) {
-      const x0 = x(DAYS - 1), x1 = x(DAYS - 1 + 6 / PER_DAY);
-      ctx.strokeStyle = C.gold; ctx.lineWidth = 1.5; ctx.strokeRect(x0, y(open.h), x1 - x0, y(open.l) - y(open.h));
-      line(x1, edge, open.h, C.gold, [3, 5]); line(x1, edge, open.l, C.wrong, [3, 5]);
-      text('First 30 minutes', x0 + 2, y(open.h) - 12, C.gold);
-      const bx = x(breakout.t + breakout.w / 2), by = y(breakout.c);
-      dot(bx, by); text('I buy the break', bx + 16, y(open.h) + size + 6, C.gold);
-      text('I’m wrong down here', edge, y(open.l) + size + 6, C.wrong, 'right');
+      const alpha = ctx.globalAlpha;
+      const nx = x(DAYS - 1 + NEWS / MINUTES), dx = x(dip.t + dip.w / 2), dy = y(dip.l) + (small ? 8 : 10);
+      ctx.strokeStyle = C.gold; ctx.lineWidth = 1.5; ctx.setLineDash([3, 5]);
+      ctx.beginPath(); ctx.moveTo(nx, topPad + 14); ctx.lineTo(nx, ch0 - bottom); ctx.stroke(); ctx.setLineDash([]);
+      text('Catalyst', nx, topPad + 6, C.gold, 'center');
+      dot(dx, dy); text('I buy the dip', dx + 14, dy + 5, C.gold);
+      line(nx, edge, wrong, C.wrong, [3, 5]);
+      text('I’m wrong below here', edge, y(wrong) + size + 6, C.wrong, 'right');
+
+      // The whole day in 5-minute candles, with the part shown in the big chart marked.
+      const bx0 = small ? left : cw0 + 12, bx1 = W - right, by0 = small ? ch0 + 6 : H * 0.2, by1 = small ? H - bottom + 6 : H * 0.72;
+      const all = group(today, 0, 0), pad = (all.h - all.l) * 0.14;
+      const sx: Scale = (t) => mix(bx0 + 10, bx1 - 10, t - (DAYS - 1));
+      const sy: Scale = (v) => mix(by1, by0, (v - all.l + pad) / (all.h - all.l + 2 * pad));
+      ctx.fillStyle = '#18212b'; ctx.fillRect(bx0, by0, bx1 - bx0, by1 - by0);
+      ctx.globalAlpha = alpha * 0.16; ctx.fillStyle = C.gold; ctx.fillRect(sx(DAYS - CLOSE), by0, sx(DAYS) - sx(DAYS - CLOSE), by1 - by0);
+      candles(today, alpha, sx, sy);
+      ctx.globalAlpha = alpha;
+      if (!small) {
+        ctx.font = `500 ${size - 1}px "Archivo Variable", sans-serif`;
+        text('5-minute candles, one day', bx0, by1 + size + 10, C.soft);
+        ctx.font = `600 ${size}px "Archivo Variable", sans-serif`;
+      }
     }
     if (show(1)) {
       const g = ctx.globalAlpha;
@@ -158,9 +185,10 @@ export function zoomChart(canvas: HTMLCanvasElement) {
       dot(tx, ty); text('I trim a little', tx - 14, ty + 5, C.gold, 'right');
     }
     ctx.font = `500 ${size - 1}px "Archivo Variable", sans-serif`;
-    CAPTIONS.forEach((s, i) => { if (show(i)) text(s, left + (small ? 8 : 0), H - 12, C.soft); });
+    if (small && show(0)) text('5-minute candles, one day', left + 8, H - 12, C.soft);
+    CAPTIONS.forEach((s, i) => { if (show(i)) text(s, left + (small ? 8 : 0), ch0 - 12, C.soft); });
     ctx.globalAlpha = 1;
-    text('Made-up example', edge, H - 12, C.soft, 'right');
+    text('Made-up example', W - right, H - 12, C.soft, 'right');
     return Math.abs(lo - a) + Math.abs(hi - b) > 0.02 * (b - a);
   }
 

@@ -7,7 +7,7 @@ interface Props { title: string; description: string; type?: string; noindex?: b
 const { title, description, type = 'website', noindex = false } = Astro.props;
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 const canonical = new URL(path, Astro.site);
-const nav = [...areas.map((a) => [`/${a.slug}`, a.name]), ['/writing', 'Writing'], ['/tools', 'Tools'], ['/about', 'About']];
+const nav = [...areas.map((a) => [`/${a.slug}`, a.menu]), ['/writing', 'Blog'], ['/about', 'About']];
 const person = {
   '@context': 'https://schema.org', '@type': 'Person', name: 'Anurag Tewari', url: 'https://www.anuragtewari.com',
   sameAs: [links.youtube, links.linkedin, links.instagram],
@@ -39,6 +39,7 @@ const person = {
         <a class="name" href="/">Anurag Tewari</a>
         <nav class="wide" aria-label="Main">
           {nav.map(([href, label]) => <a href={href} aria-current={path.startsWith(href) ? 'page' : undefined}>{label}</a>)}
+          <a class="yt" href={links.youtube}>YouTube</a>
         </nav>
         <details class="menu">
           <summary>Menu</summary>

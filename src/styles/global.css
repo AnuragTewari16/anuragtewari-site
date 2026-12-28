@@ -54,9 +54,12 @@ input, select {
 /* header */
 .top { display: flex; align-items: center; justify-content: space-between; gap: 8px 28px; flex-wrap: wrap; padding-block: 18px; }
 .name { font-weight: 700; font-stretch: 112%; font-size: 1.15rem; text-decoration: none; letter-spacing: -.01em; }
-.top nav { display: flex; gap: clamp(16px, 3vw, 30px); }
+.top nav { display: flex; align-items: center; gap: clamp(16px, 3vw, 30px); }
 .top nav a { text-decoration: none; padding-block: 10px; }
 .top nav a:hover, .top nav a[aria-current] { text-decoration: underline; text-decoration-color: var(--gold); text-decoration-thickness: 2px; }
+
+.top nav .yt { padding: 7px 16px; border: 1px solid var(--gold); border-radius: 6px; font-weight: 600; }
+.top nav .yt:hover { background: var(--gold); color: var(--ink); text-decoration: none; }
 
 .menu { display: none; }
 .menu summary { list-style: none; cursor: pointer; padding: 10px 16px; border: 1px solid var(--night-line); border-radius: 6px; font-weight: 600; }
@@ -66,8 +69,9 @@ input, select {
   .top .wide { display: none; }
   .menu { display: block; }
   .menu nav { position: absolute; left: var(--gut); right: var(--gut); top: calc(100% - 6px); display: grid; gap: 0; background: var(--night-2); border: 1px solid var(--night-line); border-radius: 10px; padding: 8px 20px; }
-  .menu nav a { padding-block: 13px; }
-  .menu nav a + a { border-top: 1px solid var(--night-line); }
+  .menu nav a, .top .menu nav .yt { padding: 13px 0; border: 0; border-radius: 0; font-weight: inherit; }
+  .top .menu nav .yt:hover { background: none; color: inherit; }
+  .top .menu nav a + a { border-top: 1px solid var(--night-line); }
 }
 
 /* footer */

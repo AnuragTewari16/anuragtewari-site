@@ -1,17 +1,18 @@
 ---
 import { areas } from '../areas';
 ---
-<section class="night speeds" data-speeds>
+<section class="night speeds" id="strategies" data-speeds>
   <div class="wrap">
-    <header><h2>One market, two speeds</h2><p class="soft">It's always the same chart. What changes is how long I plan to stay. Scroll, and it zooms in from four years to five months.</p></header>
+    <header><h2>One market, three speeds</h2><p class="soft">Three ways to work with the same chart, from years to minutes.</p></header>
     <div class="cols">
-      <div class="stage"><canvas role="img" aria-label="Example price chart that zooms in from four years to five months, with the places where I buy, trim and admit I'm wrong."></canvas></div>
+      <div class="stage"><canvas role="img" aria-label="Example price chart that zooms in from four years to five months to two hours, with the places where I buy, trim and admit I'm wrong."></canvas></div>
       <div class="panels">
         {areas.map((a) => (
           <article>
-            <h3>{a.name}</h3>
+            <h3>{a.brand} <span>My {a.name}</span></h3>
             <p>{a.short}</p>
-            <a href={`/${a.slug}`}>How I approach {a.name === 'Long-term portfolio' ? 'my portfolio' : a.name.toLowerCase()}</a>
+            <p class="ai">Where AI helps me: {a.ai}</p>
+            <a href={`/${a.slug}`}>See how {a.brand} works</a>
           </article>
         ))}
       </div>
@@ -27,7 +28,9 @@ import { areas } from '../areas';
   canvas { display: block; width: 100%; height: min(74vh, 640px); }
   article { min-height: 100vh; display: grid; align-content: center; gap: 14px; }
   h3 { font-size: clamp(1.7rem, 3vw, 2.3rem); line-height: 1.1; }
+  h3 span { display: block; margin-top: 8px; font-size: 1.16rem; font-stretch: 100%; letter-spacing: 0; color: var(--gold); }
   article p { font-size: 1.16rem; color: var(--night-soft); }
+  article .ai { padding-left: 16px; border-left: 2px solid var(--gold); font-size: 1rem; }
   article a { justify-self: start; font-weight: 600; padding-block: 8px; }
   @media (max-width: 860px) {
     .cols { display: block; }
@@ -47,8 +50,10 @@ import { areas } from '../areas';
     const run = () => {
       const eye = innerHeight * (narrow.matches ? 0.75 : 0.5);
       const mids = panels.map((el) => { const r = el.getBoundingClientRect(); return r.top + r.height / 2; });
-      const at = Math.min(states.length - 1, Math.max(0, (eye - mids[0]) / (mids[1] - mids[0])));
-      const i = Math.floor(at), f = Math.min(1, Math.max(0, (at - i - 0.25) / 0.5));
+      const next = mids.findIndex((m) => m > eye);
+      const i = next < 0 ? mids.length - 1 : Math.max(0, next - 1);
+      const between = i + 1 < mids.length ? (eye - mids[i]) / (mids[i + 1] - mids[i]) : 0;
+      const f = Math.min(1, Math.max(0, (between - 0.25) / 0.5));
       chart.to(states[i] + ((states[i + 1] ?? states[i]) - states[i]) * f * f * (3 - 2 * f));
     };
     addEventListener('scroll', run, { passive: true });

@@ -4,7 +4,7 @@ Static site built with [Astro](https://astro.build), hosted on Vercel.
 
 - `npm install`, then `npm run dev` to work on it, `npm run build` to build it.
 - Articles: one Markdown file each in `src/content/writing`.
-- Areas (Long-term portfolio, Swing trading): `src/areas.ts`. Adding an entry creates its page, menu link and step in the scrolling chart.
+- Strategies (long-term, swing, intraday) and their names: `src/areas.ts`. Adding an entry creates its page, menu link and step in the scrolling chart.
 
 ## Settings in Vercel (Environment Variables)
 

@@ -2,13 +2,16 @@
 import Base from '../layouts/Base.astro';
 import Letter from '../components/Letter.astro';
 import Rows from '../components/Rows.astro';
+import { getCollection } from 'astro:content';
 import { areas } from '../areas';
 export const getStaticPaths = () => areas.map((a) => ({ params: { area: a.slug }, props: { a } }));
 const { a } = Astro.props;
+const title = `${a.brand}, my ${a.name}`;
+const hasPosts = (await getCollection('writing', (p) => (p.data.areas as string[]).includes(a.slug))).length > 0;
 ---
-<Base title={`${a.name} | Anurag Tewari`} description={a.lead}>
+<Base title={`${title} | Anurag Tewari`} description={a.lead}>
   <section class="night"><div class="wrap band top-band">
-    <div class="intro"><h1>{a.name}</h1><p class="soft">{a.lead}</p></div>
+    <div class="intro"><h1>{a.brand} <span>My {a.name}</span></h1><p class="soft">{a.lead}</p></div>
     <canvas data-state={a.state} role="img" aria-label={a.alt}></canvas>
   </div></section>
   <section class="band wrap">
@@ -19,7 +22,7 @@ const { a } = Astro.props;
     <p class="honest">{a.honest}</p>
     <a class="btn" href={a.tool.href}>{a.tool.label}</a>
   </section>
-  <section class="wrap band more"><h2>Read more on this</h2><Rows area={a.slug} /></section>
+  {hasPosts && <section class="wrap band more"><h2>Read more on this</h2><Rows area={a.slug} /></section>}
   <section class="night band"><div class="wrap"><Letter id="area-email" /></div></section>
 </Base>
 <script>
@@ -30,8 +33,9 @@ const { a } = Astro.props;
 <style>
   .top-band { padding-bottom: 40px; }
   .intro { max-width: 760px; }
+  h1 span { display: block; margin-top: 12px; font-size: clamp(1.3rem, 2.4vw, 1.7rem); font-stretch: 100%; letter-spacing: 0; color: var(--gold); }
   .intro p { margin-top: 20px; font-size: 1.16rem; max-width: 62ch; }
-  canvas { display: block; width: 100%; height: clamp(340px, 52vw, 560px); margin-top: 40px; }
+  canvas { display: block; width: 100%; height: clamp(430px, 52vw, 560px); margin-top: 40px; }
   .how { display: grid; grid-template-columns: 1fr 1fr; gap: 36px 56px; margin-top: 36px; }
   .how p { margin-top: 8px; max-width: 52ch; }
   .honest { margin: 56px 0 28px; max-width: 34ch; font-size: clamp(1.3rem, 2.4vw, 1.7rem); line-height: 1.35; font-weight: 550; }
