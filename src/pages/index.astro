@@ -9,14 +9,14 @@ import Rows from '../components/Rows.astro';
 import portrait from '../assets/anurag.png';
 import { links, showNewsletter } from '../site';
 ---
-<Base title="Anurag Tewari | Learn to invest, swing trade and day trade with a plan" description="How I build a long-term portfolio, plan swing trades and day trade with backtested rules, explained in plain language.">
+<Base title="Anurag Tewari | Better money decisions" description="Where AI meets the psychology of money: long-term investing, swing trading and intraday trading, explained in plain language.">
   <section class="night hero">
     <div class="wrap grid">
-      <h1>Learn to invest, swing trade and day trade with a plan.</h1>
+      <h1>Make better money decisions.</h1>
       <div class="fig"><div class="art"><HeroChart /></div>
       <Image class="me" src={portrait} alt="Anurag Tewari" widths={[420, 640, 900, 1127]} sizes="(max-width: 860px) 74vw, 640px" loading="eager" fetchpriority="high" /></div>
       <div class="copy">
-        <p class="lead soft">I'm Anurag. I show you how I build a long-term portfolio, plan swing trades and day trade with backtested rules. No profit promises.</p>
+        <p class="lead soft">I'm Anurag. This is where AI meets the psychology of money, in long-term investing, swing trading and intraday trading.</p>
         <div class="actions"><a class="btn" href="#strategies">Choose your strategy</a><a class="btn ghost" href={links.youtube}>Watch on YouTube</a></div>
       </div>
     </div>
@@ -59,7 +59,7 @@ import { links, showNewsletter } from '../site';
 <style>
   .hero { position: relative; overflow: hidden; background: radial-gradient(60% 90% at 76% 62%, #2b3947 0%, #18212b 45%, var(--night) 78%); }
   .art { position: absolute; inset: 0 0 0 max(50%, 50vw); }
-  .grid { display: grid; grid-template: 'title fig' 1fr 'copy fig' 1fr / minmax(0, 1.08fr) minmax(0, .92fr); column-gap: 32px; }
+  .grid { display: grid; min-height: min(84vh, 760px); grid-template: 'title fig' 1fr 'copy fig' 1fr / minmax(0, 1.08fr) minmax(0, .92fr); column-gap: 32px; }
   h1 { grid-area: title; align-self: end; position: relative; padding-top: clamp(40px, 6vw, 80px); }
   .copy { grid-area: copy; position: relative; padding-bottom: clamp(48px, 7vw, 96px); }
   .fig { grid-area: fig; align-self: end; }
@@ -78,7 +78,7 @@ import { links, showNewsletter } from '../site';
   .watch .wrap > div { flex: 1 1 420px; }
   .watch p { margin-top: 14px; max-width: 60ch; }
   @media (max-width: 860px) {
-    .grid { grid-template: 'title' 'fig' 'copy' / minmax(0, 1fr); }
+    .grid { min-height: 0; grid-template: 'title' 'fig' 'copy' / minmax(0, 1fr); }
     .hero { background: radial-gradient(110% 40% at 50% 46%, #2b3947 0%, var(--night) 100%); }
     h1 { padding-top: 20px; }
     .fig { position: relative; padding-top: 24px; margin-inline: calc(-1 * var(--gut)); }
