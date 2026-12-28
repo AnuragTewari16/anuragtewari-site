@@ -57,11 +57,20 @@ input, select {
 }
 
 /* header */
-.bar { position: sticky; top: 0; z-index: 20; border-bottom: 1px solid transparent; transition: margin .25s, border-color .25s, transform .25s; }
+.bar { position: sticky; top: 0; z-index: 20; border-bottom: 1px solid transparent; transition: margin .25s, border-color .25s, background-color .25s, transform .25s; }
 .bar .top { transition: padding .25s; }
 /* The margin gives back what the slimmer bar saves, so the page doesn't jump. */
 .scrolled .bar { margin-bottom: 16px; border-color: var(--night-line); }
 .scrolled .bar .top { padding-block: 10px; }
+/* Over the green chart section the bar takes on its green. Speeds.astro sets --green from 0% to 100%. */
+@supports (color: color-mix(in srgb, red, blue)) {
+  .bar {
+    --night: color-mix(in srgb, #0f2a22 var(--green, 0%), #10161d);
+    --night-2: color-mix(in srgb, #17382e var(--green, 0%), #1a232d);
+    --night-line: color-mix(in srgb, #2a4a41 var(--green, 0%), #303c48);
+  }
+  .scrolled .bar { border-color: color-mix(in srgb, transparent var(--green, 0%), #303c48); }
+}
 .top { display: flex; align-items: center; justify-content: space-between; gap: 8px 28px; flex-wrap: wrap; padding-block: 18px; }
 .name img { display: block; width: clamp(150px, 53vw, 244px); height: auto; }
 .top nav { display: flex; align-items: center; gap: clamp(16px, 3vw, 30px); }
