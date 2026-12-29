@@ -59,7 +59,7 @@ import { areas } from '../areas';
     const bar = document.querySelector<HTMLElement>('.bar')!;
     // The bar follows the fade behind it (--fade below) and goes back to dark after the section.
     const tint = () => {
-      const { top, bottom } = root.getBoundingClientRect(), edge = bar.offsetHeight;
+      const { top, bottom } = root.getBoundingClientRect(), edge = bar.offsetHeight - 16;
       const fade = narrow.matches ? 280 : innerHeight * 0.6;
       const green = bottom <= edge ? 0 : Math.min(1, Math.max(0, (edge - top) / fade));
       bar.style.setProperty('--green', `${Math.round(green * 100)}%`);
